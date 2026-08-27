@@ -44,7 +44,8 @@ def ingest_weather():
     location=save_json(
         data,
         "weather",
-        bronze_path
+        bronze_path,
+        config
     )
 
 

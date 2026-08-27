@@ -55,8 +55,7 @@ def ingest_jobs():
             location = save_json(
                 output,
                 folder,
-                bronze_path,
-                config
+                bronze_path
             )
 
             logger.info(

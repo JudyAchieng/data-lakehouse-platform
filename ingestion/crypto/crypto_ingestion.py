@@ -44,8 +44,7 @@ def ingest_crypto():
     location=save_json(
         data,
         "crypto",
-        bronze_path,
-        config
+        bronze_path
     )
 
 

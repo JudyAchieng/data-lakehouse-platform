@@ -6,9 +6,6 @@ environment: development
 
 storage:
   bronze_path: bronze
-  backend: azure
-  account_name: lakehouseplatform001
-  container_name: bronze
 
 
 weather:

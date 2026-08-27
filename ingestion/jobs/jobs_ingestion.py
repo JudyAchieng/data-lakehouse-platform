@@ -38,8 +38,7 @@ def ingest_jobs():
     location=save_json(
         data,
         "jobs",
-        bronze_path,
-        config
+        bronze_path
     )
 
 

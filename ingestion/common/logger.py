@@ -1,7 +1,10 @@
 import logging
+import os
 
 
 def get_logger(name):
+
+    os.makedirs("logs", exist_ok=True)
 
     logging.basicConfig(
         filename="logs/ingestion.log",

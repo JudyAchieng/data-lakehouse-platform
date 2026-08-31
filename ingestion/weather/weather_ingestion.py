@@ -2,6 +2,7 @@ from ingestion.common.api_client import get
 from ingestion.common.storage import save_json
 from ingestion.common.logger import get_logger
 from ingestion.common.config_loader import load_config
+from ingestion.kafka.producer import create_producer, publish
 
 
 logger=get_logger(__name__)
@@ -41,13 +42,18 @@ def ingest_weather():
     data=get(url,params)
 
 
-    location=save_json(
-        data,
-        "weather",
-        bronze_path,
-        config
-    )
+    #location=save_json(
+    #    data,
+    #    "weather",
+    #    bronze_path,
+    #   config
+    #)
 
+    publish(
+    producer,
+    "weather",
+    data
+ )
 
     logger.info(
         f"Saved {location}"

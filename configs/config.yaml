@@ -5,7 +5,10 @@
 environment: development
 
 storage:
+  backend: azure
   bronze_path: bronze
+  account_name: lakehouseplatform001
+  container_name: bronze
 
 
 weather:

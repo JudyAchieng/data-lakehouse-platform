@@ -1,4 +1,5 @@
 import json
+import os
 
 from confluent_kafka import Consumer
 
@@ -10,7 +11,10 @@ def create_consumer():
 
     return Consumer(
         {
-            "bootstrap.servers": "localhost:9092",
+            "bootstrap.servers": os.getenv(
+                "KAFKA_BOOTSTRAP_SERVERS",
+                "localhost:9092"
+            ),
             "group.id": "bronze-storage-consumer",
             "auto.offset.reset": "earliest"
         }
@@ -37,13 +41,25 @@ def consume_weather():
                 continue
 
             if message.error():
-                print(message.error())
+                print(f"Kafka error: {message.error()}")
                 continue
 
-            data = json.loads(
-                message.value().decode("utf-8")
-            )
+            # Decode the Kafka message
+            raw_data = message.value().decode("utf-8")
 
+            # Print the raw message so we can inspect its structure
+            print(f"RAW MESSAGE: {raw_data}")
+
+            # Convert the message from JSON string to Python object
+            try:
+                data = json.loads(raw_data)
+
+            except json.JSONDecodeError as e:
+                print(f"JSON decoding error: {e}")
+                print(f"Problematic message: {raw_data}")
+                continue
+
+            # Save the valid message to Bronze storage
             location = save_json(
                 data,
                 "weather",
